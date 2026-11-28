@@ -755,7 +755,10 @@ static int drv_SamsungSPF_start(const char *section)
 		error("%s: Not enough free memory for framebuffer.", Name);
 		return -1;
 	}
-	memset(image.buf, 128, image.fbsize);
+	/* black, as the DPF driver starts: a pixel no widget ever draws keeps
+	   this colour, and a layout without a full-size background would
+	   otherwise show grey wherever it leaves the panel empty */
+	memset(image.buf, 0, image.fbsize);
 
 	image.dirty = 0;
 
